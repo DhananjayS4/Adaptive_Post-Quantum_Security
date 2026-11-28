@@ -1,0 +1,84 @@
+{
+  "command": "pqc-security",
+  "enabled_kem": [
+    "ML-KEM-768"
+  ],
+  "enabled_sig": [
+    "ML-DSA-65"
+  ],
+  "iterations": 1000,
+  "liboqs_python_version": "0.16.0.2",
+  "liboqs_version": "0.16.0",
+  "payload_bytes": 256,
+  "pqc": {
+    "available": true,
+    "install_path": "C:\\Users\\DhananjayS\\_oqs",
+    "kem_algorithm": "ML-KEM-768",
+    "measured": true,
+    "reason": null,
+    "signature_algorithm": "ML-DSA-65",
+    "synthetic_pqc_used": false
+  },
+  "security_classical": {
+    "key_exchange": "X25519",
+    "mode_requested": "classical_only",
+    "mode_status": "disabled",
+    "open_ms": {
+      "median": 0.1498,
+      "p95": 0.23607999999999937,
+      "p99": 0.5135359999999999,
+      "samples": 1000
+    },
+    "plaintext_bytes": 256,
+    "protect_ms": {
+      "median": 0.0724,
+      "p95": 0.10061499999999998,
+      "p99": 0.26490599999999986,
+      "samples": 1000
+    },
+    "protected_packet_bytes": {
+      "median": 673.0,
+      "p95": 673.0,
+      "p99": 673.0,
+      "samples": 1000
+    },
+    "session_establishment_ms": {
+      "median": 0.14200000000000002,
+      "p95": 0.8076200000000082,
+      "p99": 9.628483999999986,
+      "samples": 20
+    },
+    "signature": "Ed25519"
+  },
+  "security_pqc": {
+    "key_exchange": "X25519+ML-KEM-768",
+    "mode_requested": "pqc_required",
+    "mode_status": "active",
+    "open_ms": {
+      "median": 0.2789,
+      "p95": 0.4590899999999995,
+      "p99": 1.0848879999999994,
+      "samples": 1000
+    },
+    "plaintext_bytes": 256,
+    "protect_ms": {
+      "median": 0.46504999999999996,
+      "p95": 1.0555399999999997,
+      "p99": 1.4158509999999995,
+      "samples": 1000
+    },
+    "protected_packet_bytes": {
+      "median": 4012.0,
+      "p95": 4012.0,
+      "p99": 4012.0,
+      "samples": 1000
+    },
+    "session_establishment_ms": {
+      "median": 0.33365,
+      "p95": 0.4640100000000002,
+      "p99": 0.6800019999999997,
+      "samples": 20
+    },
+    "signature": "Ed25519+ML-DSA-65"
+  }
+}

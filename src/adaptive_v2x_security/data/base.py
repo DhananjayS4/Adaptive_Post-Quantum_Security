@@ -18,6 +18,10 @@ def normalize_column_name(name: object) -> str:
     return _NORMALIZE_RE.sub("", str(name).strip().lower())
 
 
+# Kept for holdout splits only. They are identifiers or clocks, never model features.
+GROUP_COLUMNS = ("frame.time", "ip.src_host")
+
+
 @dataclass(slots=True)
 class Dataset:
     """A bounded, model-ready dataset with provenance information."""
@@ -27,12 +31,15 @@ class Dataset:
     task: str
     target_column: str
     metadata: dict[str, Any] = field(default_factory=dict)
+    groups: pd.DataFrame | pd.Series | None = None
 
     def __post_init__(self) -> None:
         if self.task not in {"binary", "multiclass"}:
             raise ValueError("task must be 'binary' or 'multiclass'")
         if len(self.features) != len(self.target):
             raise ValueError("features and target must have the same length")
+        if self.groups is not None and len(self.groups) != len(self.target):
+            raise ValueError("group columns must have the same length as the target")
         if self.features.columns.duplicated().any():
             duplicates = self.features.columns[self.features.columns.duplicated()].tolist()
             raise ValueError(f"Duplicate feature columns are not supported: {duplicates}")
@@ -143,6 +150,19 @@ class DatasetAdapter(ABC):
         if not valid.any():
             raise ValueError(f"Target column {target_column!r} contains no usable labels")
 
+        requested_group = getattr(self, "group_column", None)
+        if requested_group:
+            if requested_group not in reservoir.columns:
+                raise ValueError(f"Group column {requested_group!r} was not found")
+            groups = reservoir.loc[valid, requested_group].reset_index(drop=True)
+            groups.name = requested_group
+        else:
+            group_names = [name for name in GROUP_COLUMNS if name in reservoir.columns]
+            groups = (
+                reservoir.loc[valid, group_names].reset_index(drop=True)
+                if group_names
+                else None
+            )
         features = reservoir.loc[valid].drop(
             columns=self._leakage_columns(reservoir.columns, target_column),
             errors="ignore",
@@ -159,6 +179,8 @@ class DatasetAdapter(ABC):
         duplicates_removed = int((~unique_rows).sum())
         features = features.loc[unique_rows].reset_index(drop=True)
         target = target.loc[unique_rows].reset_index(drop=True)
+        if groups is not None:
+            groups = groups.loc[unique_rows].reset_index(drop=True)
         if features.empty or features.shape[1] == 0:
             raise ValueError("No features remain after removing target/leakage columns")
         self.assert_no_target_leakage(features.columns)
@@ -168,6 +190,7 @@ class DatasetAdapter(ABC):
             target=target,
             task=self.task,
             target_column=target_column,
+            groups=groups,
             metadata={
                 "adapter": type(self).__name__,
                 "source": str(self.path.resolve()),

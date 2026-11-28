@@ -1,0 +1,87 @@
+{
+  "central_workload": {
+    "adaptive": {
+      "alerts": 176,
+      "bytes": 35912,
+      "messages": 176,
+      "summaries": 0,
+      "unavailable": 0
+    },
+    "reduction": {
+      "bytes": 0.28981351474281647,
+      "messages": 0.12
+    },
+    "send_all": {
+      "bytes": 50567,
+      "messages": 200
+    }
+  },
+  "command": "benchmark",
+  "dataset": "edge-iiot",
+  "iterations": 200,
+  "latency": {
+    "inference_batch_ms_per_row": 0.2537065,
+    "inference_batch_ms_total": 50.7413,
+    "inference_ms": {
+      "median": 34.2099,
+      "p95": 46.9751,
+      "p99": 47.609268,
+      "samples": 200
+    },
+    "policy_ms": {
+      "median": 0.0133,
+      "p95": 0.015509999999999996,
+      "p99": 0.025461999999999943,
+      "samples": 200
+    },
+    "security_classical": {
+      "key_exchange": "X25519",
+      "mode_requested": "classical_only",
+      "mode_status": "disabled",
+      "open_ms": {
+        "median": 0.20629999999999998,
+        "p95": 0.25576999999999994,
+        "p99": 0.31141599999999997,
+        "samples": 200
+      },
+      "plaintext_bytes": 256,
+      "protect_ms": {
+        "median": 0.10135,
+        "p95": 0.13047999999999993,
+        "p99": 0.17214199999999996,
+        "samples": 200
+      },
+      "protected_packet_bytes": {
+        "median": 672.0,
+        "p95": 672.0,
+        "p99": 672.0,
+        "samples": 200
+      },
+      "session_establishment_ms": {
+        "median": 0.14615,
+        "p95": 0.21737000000000034,
+        "p99": 0.5619539999999994,
+        "samples": 20
+      },
+      "signature": "Ed25519"
+    },
+    "security_pqc": null
+  },
+  "latency_units": "milliseconds",
+  "model_version": "20261014T141259Z",
+  "pqc": {
+    "available": false,
+    "kem_algorithm": "ML-KEM-768",
+    "measured": false,
+    "reason": "liboqs native library was not found",
+    "signature_algorithm": "ML-DSA-65",
+    "synthetic_pqc_used": false
+  },
+  "resource_usage": {
+    "process_cpu_seconds": 139.1875,
+    "process_rss_delta_bytes": 5472256,
+    "process_rss_end_bytes": 270761984,
+    "process_rss_start_bytes": 265289728
+  },
+  "source": "D:\\Freelancing\\Edge-IIoTset Cyber Security Dataset of IoT & IIoT\\Edge-IIoTset dataset\\Selected dataset for ML and DL\\ML-EdgeIIoT-dataset.csv"
+}

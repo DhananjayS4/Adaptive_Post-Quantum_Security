@@ -1,0 +1,14 @@
+{
+  "algorithm": "sha256",
+  "artifact_format_version": 1,
+  "files": {
+    "metadata.json": {
+      "sha256": "9281f982c05fa037e9b69187fcddbab99277cd9f7fdbf1c8a33a59e83f837c2e",
+      "size": 5841
+    },
+    "model.joblib": {
+      "sha256": "5f9fe179497e2293dec91b1d83f6d6f8b6fa3d78d1bbd89d269b13884524e548",
+      "size": 68091
+    }
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "command": "compare",
+  "context_pairing": [
+    {
+      "data_class": "public",
+      "interface": "internal_bus",
+      "zone": "trusted_internal"
+    },
+    {
+      "data_class": "internal",
+      "interface": "bluetooth",
+      "zone": "trusted_external"
+    },
+    {
+      "data_class": "sensitive",
+      "interface": "wifi",
+      "zone": "public_road"
+    },
+    {
+      "data_class": "safety_critical",
+      "interface": "v2x",
+      "zone": "restricted"
+    }
+  ],
+  "dataset": "edge-iiot",
+  "iterations": 1000,
+  "model_version": "20261014T141259Z",
+  "notes": [
+    "Group columns and identifiers are not model features.",
+    "Removing one context input leaves the floors of the remaining inputs in force.",
+    "fixed_pqc selects the restricted profile. Without liboqs that profile fails closed at send time.",
+    "This comparison pairs data class, zone, and interface. It is not a factorial experiment."
+  ],
+  "pqc": {
+    "available": false,
+    "kem_algorithm": "ML-KEM-768",
+    "measured": false,
+    "reason": "liboqs native library was not found",
+    "signature_algorithm": "ML-DSA-65",
+    "synthetic_pqc_used": false
+  },
+  "security_classical": {
+    "key_exchange": "X25519",
+    "mode_requested": "classical_only",
+    "mode_status": "disabled",
+    "open_ms": {
+      "median": 0.1203,
+      "p95": 0.1976,
+      "p99": 0.214112,
+      "samples": 1000
+    },
+    "plaintext_bytes": 256,
+    "protect_ms": {
+      "median": 0.0582,
+      "p95": 0.1014,
+      "p99": 0.11063099999999998,
+      "samples": 1000
+    },
+    "protected_packet_bytes": {
+      "median": 673.0,
+      "p95": 673.0,
+      "p99": 673.0,
+      "samples": 1000
+    },
+    "session_establishment_ms": {
+      "median": 0.26039999999999996,
+      "p95": 0.3183200000000004,
+      "p99": 0.7062239999999994,
+      "samples": 20
+    },
+    "signature": "Ed25519"
+  },
+  "security_pqc": null,
+  "source": "D:\\Freelancing\\Edge-IIoTset Cyber Security Dataset of IoT & IIoT\\Edge-IIoTset dataset\\Selected dataset for ML and DL\\ML-EdgeIIoT-dataset.csv",
+  "variants": {
+    "fixed_classical": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 207890,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.18758060103950913,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 255890,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "baseline": 1000
+      },
+      "risk": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      },
+      "security_floors": {
+        "0": 1000
+      }
+    },
+    "fixed_pqc": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 200890,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.19285628189159865,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 248890,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "restricted": 1000
+      },
+      "risk": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "security_floors": {
+        "3": 1000
+      }
+    },
+    "full_adaptive": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 222380,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.17752792366299286,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 270380,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "authenticated": 250,
+        "hybrid": 500,
+        "restricted": 250
+      },
+      "risk": {
+        "max": 0.842987,
+        "mean": 0.666033113,
+        "min": 0.462347
+      },
+      "security_floors": {
+        "0": 250,
+        "2": 500,
+        "3": 250
+      }
+    },
+    "without_data_class": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 228890,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.17335403951027484,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 276890,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "authenticated": 250,
+        "hybrid": 750
+      },
+      "risk": {
+        "max": 0.662987,
+        "mean": 0.578533113,
+        "min": 0.462347
+      },
+      "security_floors": {
+        "0": 250,
+        "2": 750
+      }
+    },
+    "without_interface": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 224390,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.1762179228312346,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 272390,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "authenticated": 500,
+        "hybrid": 250,
+        "restricted": 250
+      },
+      "risk": {
+        "max": 0.767987,
+        "mean": 0.6135331129999999,
+        "min": 0.462347
+      },
+      "security_floors": {
+        "0": 250,
+        "1": 250,
+        "2": 250,
+        "3": 250
+      }
+    },
+    "without_location": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 225405,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.17556372414549848,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 273405,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "authenticated": 250,
+        "hybrid": 500,
+        "restricted": 250
+      },
+      "risk": {
+        "max": 0.722987,
+        "mean": 0.6079081129999999,
+        "min": 0.462347
+      },
+      "security_floors": {
+        "0": 250,
+        "2": 500,
+        "3": 250
+      }
+    },
+    "without_resource_pressure": {
+      "actions": {
+        "quarantine": 1000
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 234390,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.16997769042813127,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 282390,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "authenticated": 250,
+        "hybrid": 500,
+        "restricted": 250
+      },
+      "risk": {
+        "max": 0.807487,
+        "mean": 0.6305331129999999,
+        "min": 0.426847
+      },
+      "security_floors": {
+        "0": 250,
+        "2": 500,
+        "3": 250
+      }
+    },
+    "without_threat": {
+      "actions": {
+        "alert_central": 250,
+        "protect_and_forward": 750
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 250,
+          "bytes": 58973,
+          "messages": 250,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": 0.7834979257682,
+          "messages": 0.75
+        },
+        "send_all": {
+          "bytes": 272390,
+          "messages": 1000
+        }
+      },
+      "profiles": {
+        "baseline": 250,
+        "hybrid": 500,
+        "restricted": 250
+      },
+      "risk": {
+        "max": 0.443,
+        "mean": 0.266125,
+        "min": 0.068
+      },
+      "security_floors": {
+        "0": 250,
+        "2": 500,
+        "3": 250
+      }
+    }
+  }
+}

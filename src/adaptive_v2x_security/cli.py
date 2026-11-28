@@ -11,6 +11,7 @@ from adaptive_v2x_security.experiments import (
     audit_data,
     json_safe,
     run_benchmark,
+    run_comparison,
     run_demo,
     run_ota_demo,
     train_experiment,
@@ -87,6 +88,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Disable probability calibration.",
     )
+    train.add_argument(
+        "--split",
+        choices=("random", "group", "time"),
+        default="random",
+        help="random splits rows; group holds out whole hosts; time holds out the latest captures.",
+    )
+    train.add_argument(
+        "--group-column",
+        default="ip.src_host",
+        help="Group holdout column. Edge-IIoTset provides ip.src_host and frame.time.",
+    )
 
     demo = subparsers.add_parser(
         "demo", help="Replay records through two simulated ECUs."
@@ -116,6 +128,22 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--payload-bytes", type=_positive_int, default=256)
     benchmark.add_argument(
         "--output", default=str(RESULTS_DIR / "benchmark.json"), type=_path
+    )
+
+    compare = subparsers.add_parser(
+        "compare",
+        help="Compare fixed profiles with the adaptive policy.",
+    )
+    _dataset_arguments(
+        compare, dataset_required=False, default_max_rows=configured_max
+    )
+    compare.add_argument(
+        "--artifact-dir", default=str(RESULTS_DIR / "model"), type=_path
+    )
+    compare.add_argument("--iterations", type=_positive_int, default=1000)
+    compare.add_argument("--payload-bytes", type=_positive_int, default=256)
+    compare.add_argument(
+        "--output", default=str(RESULTS_DIR / "comparison.json"), type=_path
     )
 
     ota = subparsers.add_parser(
@@ -156,6 +184,8 @@ def _dispatch(args: argparse.Namespace) -> tuple[dict[str, Any], Path]:
             artifact_dir=args.artifact_dir,
             output=args.output,
             calibrate=not args.no_calibration,
+            split=args.split,
+            group_column=args.group_column,
         )
     elif args.command == "demo":
         result = run_demo(
@@ -170,6 +200,17 @@ def _dispatch(args: argparse.Namespace) -> tuple[dict[str, Any], Path]:
         )
     elif args.command == "benchmark":
         result = run_benchmark(
+            artifact_dir=args.artifact_dir,
+            dataset=args.dataset,
+            path=args.path,
+            max_records=args.max_rows,
+            iterations=args.iterations,
+            random_state=args.random_state,
+            payload_bytes=args.payload_bytes,
+            output=args.output,
+        )
+    elif args.command == "compare":
+        result = run_comparison(
             artifact_dir=args.artifact_dir,
             dataset=args.dataset,
             path=args.path,

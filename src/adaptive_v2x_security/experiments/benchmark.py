@@ -130,6 +130,11 @@ def run_benchmark(
         inference_times.append((time.perf_counter_ns() - started) / 1_000_000)
         assessments.append(assessment)
 
+    batch_records = [records[index % len(records)] for index in range(iterations)]
+    batch_started = time.perf_counter_ns()
+    model.assess(batch_records)
+    inference_batch_ms = (time.perf_counter_ns() - batch_started) / 1_000_000
+
     engine = RiskEngine.from_yaml(DEFAULT_CONFIG_DIR / "security_policy.yaml")
     policy_times: list[float] = []
     decisions = []
@@ -185,6 +190,8 @@ def run_benchmark(
         "latency_units": "milliseconds",
         "latency": {
             "inference_ms": percentiles(inference_times),
+            "inference_batch_ms_per_row": inference_batch_ms / max(iterations, 1),
+            "inference_batch_ms_total": inference_batch_ms,
             "policy_ms": percentiles(policy_times),
             "security_classical": classical,
             "security_pqc": pqc_trial,

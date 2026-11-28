@@ -11,6 +11,7 @@ from adaptive_v2x_security.data import (
     Dataset,
     EdgeIIoTAdapter,
     VeReMiAdapter,
+    split_by_group,
     split_dataset,
 )
 from adaptive_v2x_security.ml import (
@@ -88,6 +89,45 @@ def binary_dataset():
         "binary",
         "attack",
     )
+
+
+def test_group_holdout_keeps_hosts_together_and_out_of_features(tmp_path):
+    path = tmp_path / "hosts.csv"
+    hosts = [f"host-{index // 2}" for index in range(12)]
+    pd.DataFrame(
+        {
+            "frame.time": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6],
+            "ip.src_host": hosts,
+            "speed": range(12),
+            "Attack_label": [0, 1] * 6,
+        }
+    ).to_csv(path, index=False)
+    loaded = EdgeIIoTAdapter(path, max_rows=None, random_state=1).load()
+    assert "ip.src_host" not in loaded.X.columns
+    assert "frame.time" not in loaded.X.columns
+    assert list(loaded.groups.columns) == ["frame.time", "ip.src_host"]
+
+    splits = split_by_group(loaded, "ip.src_host", random_state=1)
+    partitions = {
+        "train": set(splits.train.source_indices),
+        "validation": set(splits.validation.source_indices),
+        "test": set(splits.test.source_indices),
+    }
+    assert partitions["train"].isdisjoint(partitions["validation"])
+    assert partitions["train"].isdisjoint(partitions["test"])
+    assert partitions["validation"].isdisjoint(partitions["test"])
+    assert set().union(*partitions.values()) == set(range(len(loaded.y)))
+    hosts_by_row = loaded.groups["ip.src_host"].astype(str)
+    seen: dict[str, str] = {}
+    for name, rows in partitions.items():
+        for row in rows:
+            host = hosts_by_row.iloc[row]
+            assert seen.setdefault(host, name) == name
+
+
+def test_group_holdout_rejects_a_missing_or_tiny_column(binary_dataset):
+    with pytest.raises(ValueError, match="not available"):
+        split_by_group(binary_dataset, "ip.src_host")
 
 
 def test_splits_are_deterministic_disjoint_and_complete(binary_dataset):

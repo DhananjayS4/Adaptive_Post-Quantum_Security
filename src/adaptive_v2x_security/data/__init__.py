@@ -2,7 +2,13 @@
 
 from .base import Dataset, DatasetAdapter, normalize_column_name
 from .edge_iiot import EdgeIIoTAdapter
-from .split import DataPartition, DatasetSplits, split_dataset
+from .split import (
+    DataPartition,
+    DatasetSplits,
+    split_by_group,
+    split_by_time,
+    split_dataset,
+)
 from .veremi import VeReMiAdapter
 
 __all__ = [
@@ -13,5 +19,7 @@ __all__ = [
     "EdgeIIoTAdapter",
     "VeReMiAdapter",
     "normalize_column_name",
+    "split_by_group",
+    "split_by_time",
     "split_dataset",
 ]

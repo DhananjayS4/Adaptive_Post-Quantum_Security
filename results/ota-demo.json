@@ -30,7 +30,7 @@
     "firmware": {
       "manifest": {
         "artifact_type": "firmware",
-        "expires_at": "2026-10-15T14:17:10.864731Z",
+        "expires_at": "2026-11-11T08:42:53.884311Z",
         "metadata": {
           "simulation": true,
           "slot_strategy": "A/B"
@@ -42,16 +42,18 @@
         "version": "2.0.0"
       },
       "signature_algorithms": [
-        "Ed25519"
+        "Ed25519",
+        "ML-DSA-65"
       ],
       "signature_sha256": {
-        "Ed25519": "6588b714b9459fed8a48092d1faf8342503383b0c9aa992d6184cdb46c4401ea"
+        "Ed25519": "b1c3d6d0afd5ad3933a4dce50ddd59ceb87cbd21f244ef64d8d219e5ae1e025e",
+        "ML-DSA-65": "e61faed2121acb62b2b12674d5454835b799929cdbd2b95938787cfd08a0d35a"
       }
     },
     "model": {
       "manifest": {
         "artifact_type": "model",
-        "expires_at": "2026-10-15T14:17:10.864731Z",
+        "expires_at": "2026-11-11T08:42:53.884311Z",
         "metadata": {
           "source": "D:\\Freelancing\\adaptive_v2x_security\\results\\model"
         },
@@ -62,16 +64,18 @@
         "version": "2.0.0"
       },
       "signature_algorithms": [
-        "Ed25519"
+        "Ed25519",
+        "ML-DSA-65"
       ],
       "signature_sha256": {
-        "Ed25519": "1346747431a59d223ed6ede31ad58af27b547d25325c4f9904e7f31149eb0d75"
+        "Ed25519": "fb38c41620374eb34227be793d8b6ce6d00b28924072eaeb56f3c9eed59051e2",
+        "ML-DSA-65": "f853347781460a82af7f089aa5664641412d09c1d489bc2ece50b5402d3df0eb"
       }
     },
     "rollback_candidate": {
       "manifest": {
         "artifact_type": "firmware",
-        "expires_at": "2026-10-15T14:17:10.864731Z",
+        "expires_at": "2026-11-11T08:42:53.884311Z",
         "metadata": {
           "expected_health": "fail",
           "simulation": true
@@ -83,18 +87,20 @@
         "version": "3.0.0"
       },
       "signature_algorithms": [
-        "Ed25519"
+        "Ed25519",
+        "ML-DSA-65"
       ],
       "signature_sha256": {
-        "Ed25519": "534779a436a097692538f592b7ab29585aec5db8ff87526397731abc0f3522f9"
+        "Ed25519": "f7d8f1c0c4855cfab8bebc7126fd51a4dc9c045675e737000a1ba63c4f74ffd9",
+        "ML-DSA-65": "f3ce45c131b439898d4bdb607414c7de8a78b840dca712e812bf5e0548cf07f8"
       }
     }
   },
   "pqc": {
-    "available": false,
+    "available": true,
     "kem_algorithm": "ML-KEM-768",
-    "manifest_pqc_signatures_used": false,
-    "reason": "liboqs native library was not found",
+    "manifest_pqc_signatures_used": true,
+    "reason": null,
     "signature_algorithm": "ML-DSA-65",
     "synthetic_pqc_used": false
   },

@@ -44,7 +44,9 @@ python -m pip install -e ".[pqc,test]"
 ```
 
 If liboqs is unavailable, `pqc_preferred` records an audited classical fallback
-and `pqc_required` fails closed.
+and `pqc_required` fails closed. The Python binding looks for `liboqs.dll` in
+`%USERPROFILE%\_oqs\bin`. This workstation has liboqs 0.16.0 there, built with
+ML-KEM-768 and ML-DSA-65. The repository does not include the DLL.
 
 ## Quick start
 
@@ -63,6 +65,15 @@ adaptive-v2x demo --artifact-dir results/model --max-rows 30
 
 # Measure inference, policy, cryptographic and central workload metrics
 adaptive-v2x benchmark --artifact-dir results/model --iterations 100
+
+# Compare fixed classical, fixed post-quantum, and leave-one-context-out policies
+adaptive-v2x compare --artifact-dir results/model --iterations 1000
+
+# Retrain with a host holdout. The address is not a model feature.
+adaptive-v2x train --dataset edge-iiot --split group --group-column ip.src_host --artifact-dir results/model-host-holdout --output results/train-host-holdout.json
+
+# Retrain with the latest capture times held out.
+adaptive-v2x train --dataset edge-iiot --split time --group-column frame.time --artifact-dir results/model-time-holdout --output results/train-time-holdout.json
 
 # Verify signed boot components and exercise A/B update + rollback
 adaptive-v2x ota-demo --artifact-dir results/model
@@ -148,9 +159,39 @@ tests/                      Security, ML, policy, simulation and update tests
 - Existing notebook results are not reused because several experiments contain
   target leakage or test-set threshold tuning.
 - The included bounded verification run is a software smoke test, not a final
-  publication result. Final claims should use full predefined capture/run,
-  temporal, or vehicle-level holdouts rather than relying only on a random
-  row split.
+  publication result. `adaptive-v2x train --split group` holds out whole
+  `ip.src_host` values. `adaptive-v2x train --split time` holds out the latest
+  `frame.time` values. Edge-IIoTset has capture addresses and a capture clock,
+  not a vehicle identifier. Those columns are never model features. The host
+  holdout still separated this table perfectly. The latest time slice in the
+  saved run contains only attack rows, so that slice cannot measure a
+  benign-versus-attack decision.
+
+## Saved measurements
+
+These files are local results from this workstation, not a vehicle trial:
+
+- Host holdout (`results/train-host-holdout.json`): 119,502 train, 16,518
+  validation, 16,517 test. Held-out F1, recall, and PR-AUC are 1.0. Holding
+  out source addresses does not stop this table from separating perfectly.
+- Time holdout (`results/train-time-holdout.json`): validation contains both
+  classes and has F1 1.0. The latest 15% is 22,881 attack rows, so that test
+  F1 is not a detection result and PR-AUC is null.
+- Policy comparison (`results/comparison.json`, 1,000 scored rows): the saved
+  model quarantines every row, so message reduction appears only when the
+  threat score is removed. That variant sends 250 alerts (58,973 bytes) against
+  a send-all baseline of 1,000 messages (272,390 bytes). Interface and data
+  floors remain in force.
+- Single-record inference (`results/inference-check.json`, 200 iterations,
+  original model): median 34.21 ms, p95 46.98 ms. The same 200 rows as one
+  batch cost 0.254 ms per row. Policy median is 0.013 ms.
+- Post-quantum trial (`results/pqc-security.json`, liboqs 0.16.0, 256-byte
+  payload, 1,000 packets and 20 handshakes): hybrid setup median 0.334 ms,
+  protect median 0.465 ms, open median 0.279 ms, packet 4,012 bytes. Classical
+  protect median is 0.072 ms and the packet is 673 bytes. `results/ota-demo.json`
+  signs the same manifests with Ed25519 and ML-DSA-65. `results/comparison.json`
+  was recorded before this library was installed, so its PQC block still says
+  the native library was not found.
 
 ## Important limitations
 

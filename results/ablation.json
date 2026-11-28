@@ -1,0 +1,244 @@
+{
+  "command": "compare",
+  "context": "Each record cycles public/internal/sensitive/safety-critical, trusted internal/trusted external/public road/restricted, and internal bus/Bluetooth/Wi-Fi/V2X together. CPU, latency, and density vary with the index.",
+  "dataset": "edge-iiot",
+  "definitions": {
+    "adaptive": "Published policy, including data and interface floors.",
+    "fixed_classical": "Non-quarantined messages use baseline AES-GCM. Quarantine still applies.",
+    "fixed_pqc": "Non-quarantined messages use the restricted profile. Sending still fails closed when liboqs is absent.",
+    "without_data": "Data weight is zero and data floors are removed. Interface floors remain.",
+    "without_location": "Location weight is zero. Zone no longer changes the score.",
+    "without_resources": "CPU, memory, latency, and density weights are zero.",
+    "without_threat": "Threat weight is zero. Other weights are renormalized."
+  },
+  "iterations": 1000,
+  "model_version": "20261014T141259Z",
+  "pqc": {
+    "available": false,
+    "kem_algorithm": "ML-KEM-768",
+    "reason": "liboqs native library was not found",
+    "signature_algorithm": "ML-DSA-65",
+    "synthetic_pqc_used": false
+  },
+  "records": 1000,
+  "single_record_inference_ms": {
+    "median": 32.826750000000004,
+    "p95": 45.327355,
+    "p99": 46.314878,
+    "samples": 40
+  },
+  "variants": {
+    "adaptive": {
+      "actions": {
+        "alert_central": 32,
+        "protect_and_forward": 116,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 884,
+          "bytes": 179071,
+          "messages": 884,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -4.444542414107631,
+          "messages": 0.11599999999999999
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.6529739049999999,
+      "profiles": {
+        "authenticated": 206,
+        "baseline": 44,
+        "hybrid": 500,
+        "restricted": 250
+      }
+    },
+    "fixed_classical": {
+      "actions": {
+        "protect_and_forward": 148,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 852,
+          "bytes": 172034,
+          "messages": 852,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -4.230586804499848,
+          "messages": 0.14800000000000002
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.6529739049999999,
+      "profiles": {
+        "authenticated": 206,
+        "baseline": 148,
+        "hybrid": 428,
+        "restricted": 218
+      }
+    },
+    "fixed_pqc": {
+      "actions": {
+        "alert_central": 148,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 1000,
+          "bytes": 204704,
+          "messages": 1000,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -5.223897841289146,
+          "messages": 0.0
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.6529739049999999,
+      "profiles": {
+        "authenticated": 206,
+        "hybrid": 428,
+        "restricted": 366
+      }
+    },
+    "without_data": {
+      "actions": {
+        "protect_and_forward": 148,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 852,
+          "bytes": 170901,
+          "messages": 852,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -4.196138643964731,
+          "messages": 0.14800000000000002
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.6818423829999996,
+      "profiles": {
+        "authenticated": 206,
+        "baseline": 44,
+        "hybrid": 531,
+        "restricted": 219
+      }
+    },
+    "without_location": {
+      "actions": {
+        "alert_central": 32,
+        "protect_and_forward": 116,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 884,
+          "bytes": 178127,
+          "messages": 884,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -4.415840681058072,
+          "messages": 0.11599999999999999
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.690998676,
+      "profiles": {
+        "authenticated": 206,
+        "baseline": 44,
+        "hybrid": 472,
+        "restricted": 278
+      }
+    },
+    "without_resources": {
+      "actions": {
+        "alert_central": 32,
+        "protect_and_forward": 116,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 884,
+          "bytes": 177931,
+          "messages": 884,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -4.409881422924901,
+          "messages": 0.11599999999999999
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.6722634470000035,
+      "profiles": {
+        "authenticated": 206,
+        "baseline": 44,
+        "hybrid": 500,
+        "restricted": 250
+      }
+    },
+    "without_threat": {
+      "actions": {
+        "alert_central": 32,
+        "protect_and_forward": 116,
+        "quarantine": 852
+      },
+      "central_workload": {
+        "adaptive": {
+          "alerts": 884,
+          "bytes": 183176,
+          "messages": 884,
+          "summaries": 0,
+          "unavailable": 0
+        },
+        "reduction": {
+          "bytes": -4.569352386743691,
+          "messages": 0.11599999999999999
+        },
+        "send_all": {
+          "bytes": 32890,
+          "messages": 1000
+        }
+      },
+      "mean_risk": 0.5202916720000004,
+      "profiles": {
+        "baseline": 250,
+        "hybrid": 500,
+        "restricted": 250
+      }
+    }
+  }
+}

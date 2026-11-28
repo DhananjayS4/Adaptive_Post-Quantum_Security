@@ -154,8 +154,11 @@ class ThreatModel:
             records = records.observed_features
         frame = self._prepare(records)
         started = time.perf_counter()
-        labels = np.asarray(self.estimator.predict(frame))
+        # One probability pass. A second predict() call repeats the same pipeline.
         probabilities = np.asarray(self.estimator.predict_proba(frame), dtype=float)
+        labels = np.asarray(self.classes, dtype=object)[
+            np.argmax(probabilities, axis=1)
+        ]
         elapsed_ms = (time.perf_counter() - started) * 1_000
         per_row_ms = elapsed_ms / max(len(frame), 1)
         attack_probabilities = self._attack_probabilities(probabilities)

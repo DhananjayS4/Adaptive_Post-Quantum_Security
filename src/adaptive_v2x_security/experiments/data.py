@@ -5,7 +5,7 @@ from typing import Any
 
 import pandas as pd
 
-from adaptive_v2x_security.data import split_dataset
+from adaptive_v2x_security.data import split_by_group, split_by_time, split_dataset
 from adaptive_v2x_security.ml import evaluate_model, save_model_artifact, train_baseline
 
 from .common import (
@@ -78,7 +78,11 @@ def train_experiment(
     artifact_dir: str | Path,
     output: str | Path,
     calibrate: bool = True,
+    split: str = "random",
+    group_column: str = "ip.src_host",
 ) -> dict[str, Any]:
+    if split not in {"random", "group", "time"}:
+        raise ValueError("split must be 'random', 'group', or 'time'")
     source = dataset_path(dataset, path)
     loaded = normalize_categorical_features(
         make_adapter(
@@ -90,7 +94,14 @@ def train_experiment(
             target_column=target_column,
         ).load()
     )
-    splits = split_dataset(loaded, random_state=random_state)
+    if split == "group":
+        splits = split_by_group(
+            loaded, group_column, random_state=random_state
+        )
+    elif split == "time":
+        splits = split_by_time(loaded, group_column)
+    else:
+        splits = split_dataset(loaded, random_state=random_state)
     model_config = system_config().get("model", {})
     model = train_baseline(
         splits.train,
@@ -141,9 +152,28 @@ def train_experiment(
             "test": len(splits.test.y),
         },
         "split": {
+            "single_class_partitions": [
+                name
+                for name, part in (
+                    ("train", splits.train),
+                    ("validation", splits.validation),
+                    ("test", splits.test),
+                )
+                if part.y.nunique(dropna=False) < 2
+            ],
+            "method": split,
+            "group_column": group_column if split in {"group", "time"} else None,
             "random_state": random_state,
             "partitions_disjoint": disjoint,
             "preprocessing_fit_scope": "training_partition_only",
+            "note": (
+                "Entire groups stay in one partition. ip.src_host is a capture "
+                "address, not a vehicle identifier, and it is not a model feature."
+                if split == "group"
+                else "The latest capture times are held out. frame.time is not a model feature."
+                if split == "time"
+                else "Random row split. Related captures can appear in more than one partition."
+            ),
         },
         "class_counts": {
             "all": _counts(loaded.y),

@@ -38,11 +38,13 @@ class EdgeIIoTAdapter(DatasetAdapter):
         self,
         *args,
         drop_columns: Sequence[str] = OFFICIAL_DROP_COLUMNS,
+        group_column: str | None = None,
         **kwargs,
     ) -> None:
         # The dataset authors identify these high-cardinality identifiers,
         # payloads, and ports as unsuitable for the selected ML/DL pipeline.
         # Removing them also reduces memorization of capture-specific hosts.
+        self.group_column = group_column
         super().__init__(*args, drop_columns=drop_columns, **kwargs)
 
     def resolve_target_column(self, columns: Sequence[str]) -> str:
